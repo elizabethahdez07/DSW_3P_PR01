@@ -33,12 +33,21 @@ builder.Services.AddSwaggerGen(options =>
 });
 
 //Agregar dependencias
-builder.Services.AddScoped<IMisionRepository, MisionSQLRepository>();
+// builder.Services.AddScoped<IMisionRepository, MisionSQLRepository>();
+builder.Services.AddScoped<IMisionRepository, MisionPostgreSqlRepository>();
 builder.Services.AddScoped<IMisionService, MisionService>();
+
 //Configuracion del SQL SERVER
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(
-        builder.Configuration.GetConnectionString("SqlServerConnection")
+// builder.Services.AddDbContext<AppDbContext>(options =>
+//     options.UseSqlServer(
+//         builder.Configuration.GetConnectionString("SqlServerConnection")
+//     )
+// );
+
+//Configuracion del POSTGRESQL
+builder.Services.AddDbContext<PostgreSqlDbContext>(options =>
+    options.UseNpgsql(
+        builder.Configuration.GetConnectionString("PostgreSqlConnection")
     )
 );
 
@@ -135,3 +144,7 @@ $keyBytes = New-Object byte[] 32
 >> $key = [Convert]::ToBase64String($keyBytes)
 */
 // dotnet user-secrets set "Jwt:Key" $key
+
+// dotnet user-secrets set "Jwt:Issuer"
+
+//dotnet add pacckage Npgkage.EntityFrameworkCore.PostgreSQL --version 10.0.*
